@@ -18,7 +18,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
   document.body.classList.add("intro-active");
   let closed = false;
 
-  function closeIntro() {
+  function finishIntro() {
     if (closed) return;
     closed = true;
     document.body.classList.remove("intro-active");
@@ -27,7 +27,17 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
     document.getElementById("inicio")?.focus({ preventScroll: true });
   }
 
-  enterButton.addEventListener("click", closeIntro);
+  function closeIntro(withZoom = false) {
+    if (closed) return;
+    if (withZoom && !reducedMotion) {
+      document.querySelector(".intro-book")?.classList.add("is-zooming");
+      window.setTimeout(finishIntro, 700);
+      return;
+    }
+    finishIntro();
+  }
+
+  enterButton.addEventListener("click", () => closeIntro(true));
   overlay.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeIntro();
     if (event.key !== "Tab") return;
@@ -35,7 +45,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
     enterButton.focus();
   });
   enterButton.focus();
-  window.setTimeout(closeIntro, reducedMotion ? 0 : 6500);
+  window.setTimeout(() => closeIntro(true), reducedMotion ? 0 : 6500);
 })();
 
 /* ---------- 1. Mariposas amarillas (el guiño a Mauricio Babilonia) ---------- */
