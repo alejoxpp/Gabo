@@ -218,6 +218,12 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
   window.addEventListener("scroll", () => {
     btn.classList.toggle("visible", window.scrollY > 600);
   }, { passive: true });
+  btn.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.history.pushState(null, "", "#inicio");
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    document.getElementById("inicio")?.focus({ preventScroll: true });
+  });
 })();
 
 /* ---------- 6. Tema, filtros y modal de obras ---------- */
